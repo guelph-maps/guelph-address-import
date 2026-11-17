@@ -412,6 +412,42 @@ prefixes = ["N1C", "N1E", "N1G", "N1H", "N1K", "N1L"]
 [skip.housenumbers]
 "0" = "City placeholder point with no civic number (bridges and similar), not an address"
 
+# Case-only corrections, added 2026-11-17. STREET is a naive title-casing of
+# the City's all-caps STREETNAME, so every Mc/O' name arrives as "Mcelderry
+# Road" and the engine's title-caser rightly leaves mixed case alone. Osmose
+# item 2060 flagged 769 imported addresses this way; they were retagged by hand
+# in changeset 192062743, and these entries stop the next ingest writing the
+# City's casing again. Generated, not typed: every source street whose expanded
+# spelling equals exactly one OSM highway name except for case (sidewalks-layer
+# extract 2026-11-14; no name had two OSM casings). Mac- names follow the OSM
+# road by decision. Name disputes (Lowes Road West/East, Algonquin, Gorman,
+# Glenholm, Ramona, Brunswick, South Ring Road East) are NOT here: they wait on
+# OSM notes 5636693-5636699. Engine: case-only overrides accepted since
+# 2026-11-17. Background: guelph-osm-import-audit findings/osmose.md.
+[streets.overrides]
+"Macalister Boulevard" = "MacAlister Boulevard"
+"Macdonald Street" = "MacDonald Street"
+"Mcarthur Crescent" = "McArthur Crescent"
+"Mcarthur Drive" = "McArthur Drive"
+"Mccall Crescent" = "McCall Crescent"
+"Mccann Street" = "McCann Street"
+"Mccartney Road" = "McCartney Road"
+"Mccorkindale Place" = "McCorkindale Place"
+"Mccrae Boulevard" = "McCrae Boulevard"
+"Mccurdy Road" = "McCurdy Road"
+"Mcelderry Road" = "McElderry Road"
+"Mcgarr Court" = "McGarr Court"
+"Mcgarr Drive" = "McGarr Drive"
+"Mcgee Street" = "McGee Street"
+"Mcgilvray Street" = "McGilvray Street"
+"Mcilwraith Crescent" = "McIlwraith Crescent"
+"Mcintosh Lane" = "McIntosh Lane"
+"Mcintyre Court" = "McIntyre Court"
+"Mclachlan Place" = "McLachlan Place"
+"Mcnulty Lane" = "McNulty Lane"
+"Mctague Street" = "McTague Street"
+"O'connor Lane" = "O'Connor Lane"
+
 # Operator-facing chrome — where the tool's header and footer point for Guelph.
 # Omitted keys are simply not shown (before 2026-08-29 every city was shown
 # Toronto's repo, thread and licence). No `open_data` here: Guelph's licence is
